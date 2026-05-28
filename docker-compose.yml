@@ -1,0 +1,15 @@
+services:
+  claude:
+    image: claude-code:enterprise
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - ${HOME}/.claude:/home/claude/.claude
+    environment:
+      - CLAUDE_CONFIG_DIR=/home/claude/.claude
+      - DISABLE_AUTOUPDATER=1
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - NO_PROXY=${NO_PROXY:-}
